@@ -24,6 +24,18 @@ docker run --init --rm -p 3000:3000 google-play-api
 
 The API is then available at http://localhost:3000/api/.
 
+A prebuilt image is published to GitHub's container registry on every push to `main`:
+
+```yaml
+services:
+  google-play-api:
+    image: ghcr.io/alephcom/google-play-api:latest
+    ports:
+      - "3000:3000"
+    init: true
+    restart: unless-stopped
+```
+
 ## Example requests
 
 The parameters for each endpoint are taken directly from google-play-scraper. For a full reference check its [documentation](https://github.com/facundoolano/google-play-scraper/#usage).
