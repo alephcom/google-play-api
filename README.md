@@ -24,7 +24,7 @@ docker run --init --rm -p 3000:3000 google-play-api
 
 The API is then available at http://localhost:3000/api/.
 
-A prebuilt image is published to GitHub's container registry on every push to `main`:
+A prebuilt image is published to GitHub's container registry on every push to `main`. If the package is private, first run `docker login ghcr.io` with a token that has the `read:packages` scope.
 
 ```yaml
 services:
