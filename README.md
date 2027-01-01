@@ -9,6 +9,21 @@ npm install
 npm start
 ```
 
+To run with Docker:
+
+```
+docker compose up --build
+```
+
+Or without Compose:
+
+```
+docker build -t google-play-api .
+docker run --init --rm -p 3000:3000 google-play-api
+```
+
+The API is then available at http://localhost:3000/api/.
+
 ## Example requests
 
 The parameters for each endpoint are taken directly from google-play-scraper. For a full reference check its [documentation](https://github.com/facundoolano/google-play-scraper/#usage).
